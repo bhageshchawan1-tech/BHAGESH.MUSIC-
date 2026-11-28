@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "164786797234",
+    "project_id": "gen-lang-client-0024255928",
+    "storage_bucket": "gen-lang-client-0024255928.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:164786797234:android:28bbe47c839af570b9e7ab",
+        "android_client_info": {
+          "package_name": "com.aistudio.bhageshmusic.kqxwvp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "164786797234-d0o7l28o5kcvspp15s99c8drv2ikf88o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.bhageshmusic.kqxwvp",
+            "certificate_hash": "8d21a507f5e53ea444009ee9ae15b1dd6e515592"
+          }
+        },
+        {
+          "client_id": "164786797234-2t0gnq0le3ojf0bm8jb1glmjb9btqhmd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOil-JUX4zf47MwFtj70nTwJ-oqzfuyAI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "164786797234-2t0gnq0le3ojf0bm8jb1glmjb9btqhmd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
