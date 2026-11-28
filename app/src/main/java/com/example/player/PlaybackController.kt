@@ -348,6 +348,14 @@ class PlaybackController(
         }
     }
 
+    fun pause() {
+        val controller = mediaController ?: return
+        if (controller.isPlaying) {
+            controller.pause()
+            persistCurrentPosition()
+        }
+    }
+
     fun seekTo(positionMs: Long) {
         val clamped = positionMs.coerceAtLeast(0L)
         _state.update { it.copy(positionMs = clamped) }

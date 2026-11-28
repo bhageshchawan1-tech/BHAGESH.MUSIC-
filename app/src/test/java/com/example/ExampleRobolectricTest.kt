@@ -1,8 +1,20 @@
 package com.example
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.credentials.CredentialManager
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
+import com.example.auth.GoogleAuthHelper
+import com.example.auth.GoogleAuthHelper.findActivity
 import com.example.data.local.AppPreferences
 import com.example.data.local.BhageshMusicDatabase
 import com.example.data.local.DownloadedSongEntity
@@ -13,19 +25,33 @@ import com.example.data.model.AudioQuality
 import com.example.data.model.ThemeMode
 import com.example.data.remote.DefaultCatalogSeed
 import com.example.player.AudioEffectsBridge
+import com.example.ui.screens.AuthScreen
+import com.example.ui.screens.ProfileAccountScreen
+import com.example.ui.theme.BhageshMusicTheme
+import com.google.firebase.FirebaseApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class ExampleRobolectricTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
 
     @Test
     fun `brand strings and firestore db config match Bhagesh Music`() {
@@ -34,6 +60,82 @@ class ExampleRobolectricTest {
         assertEquals("BHAGESH MUSIC", context.getString(R.string.brand_display_name))
         assertEquals("Your Music. Your World. Your Vibe.", context.getString(R.string.brand_tagline))
         assertTrue(context.getString(R.string.firestore_database_id).isNotBlank())
+    }
+
+    @Test
+    fun `google oauth client id is generated and ContextWrapper unwraps to Activity`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val webClientId = context.getString(R.string.default_web_client_id).trim()
+        assertTrue("Expected valid Google Web Client ID, got: $webClientId", webClientId.endsWith(".apps.googleusercontent.com"))
+        assertNull(context.findActivity())
+
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val wrapped = ContextWrapper(ContextWrapper(activity))
+        assertSame(activity, wrapped.findActivity())
+    }
+
+    @Test
+    fun `google sign-in reports descriptive error if called without an Activity context`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val credentialManager = CredentialManager.create(context)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        var capturedError: String? = null
+
+        GoogleAuthHelper.onGoogleSignInClicked(
+            context = context,
+            credentialManager = credentialManager,
+            onAuthSuccess = {},
+            onAuthError = { capturedError = it },
+            scope = scope
+        )
+
+        assertTrue(!capturedError.isNullOrBlank())
+        assertTrue(capturedError!!.contains("screen context", ignoreCase = true))
+    }
+
+    @Test
+    fun `auth screen renders sign in button`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        if (FirebaseApp.getApps(context).isEmpty()) {
+            FirebaseApp.initializeApp(context)
+        }
+
+        composeRule.setContent {
+            BhageshMusicTheme {
+                AuthScreen(onAuthSuccess = {})
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("google_sign_in_button").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `profile screen triggers sign out when tapped`() {
+        var signedOut = false
+        composeRule.setContent {
+            BhageshMusicTheme {
+                ProfileAccountScreen(
+                    displayName = "Bhagesh Listener",
+                    email = "listener@example.com",
+                    photoUrl = null,
+                    profile = null,
+                    isAdmin = false,
+                    playlistCount = 2,
+                    favoriteCount = 5,
+                    downloadCount = 1,
+                    historyCount = 4,
+                    onSaveProfile = { _, _ -> },
+                    onOpenAdminDashboard = {},
+                    onOpenMonetization = {},
+                    onOpenSettings = {},
+                    onSignOut = { signedOut = true }
+                )
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("profile_screen").performScrollToNode(hasTestTag("sign_out_button"))
+        composeRule.onNodeWithTag("sign_out_button").performClick()
+        assertTrue(signedOut)
     }
 
     @Test

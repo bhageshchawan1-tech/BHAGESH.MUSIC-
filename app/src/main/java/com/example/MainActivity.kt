@@ -466,6 +466,7 @@ private fun AuthenticatedBhageshApp(
                             onOpenMonetization = { navController.navigate(MonetizationRoute) },
                             onOpenSettings = { navController.navigate(SettingsRoute) },
                             onSignOut = {
+                                viewModel.playbackController.pause()
                                 GoogleAuthHelper.signOut(credentialManager = credentialManager, scope = scope)
                             }
                         )

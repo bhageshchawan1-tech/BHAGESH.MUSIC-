@@ -22,8 +22,10 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Headphones
@@ -66,6 +68,7 @@ import com.example.ui.theme.PurpleElectric
 import com.example.ui.theme.PurpleGlow
 import com.example.ui.theme.RoyalGold
 import com.example.ui.theme.VoidBlack
+import kotlinx.coroutines.Job
 
 @Composable
 fun AuthScreen(
@@ -78,9 +81,10 @@ fun AuthScreen(
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var showPolicyDialog by remember { mutableStateOf(false) }
+    var autoSignInJob by remember { mutableStateOf<Job?>(null) }
 
     LaunchedEffect(Unit) {
-        GoogleAuthHelper.attemptAutoSignIn(
+        autoSignInJob = GoogleAuthHelper.attemptAutoSignIn(
             context = context,
             credentialManager = credentialManager,
             onAuthSuccess = onAuthSuccess,
@@ -128,7 +132,8 @@ fun AuthScreen(
         Column(
             modifier = Modifier
                 .widthIn(max = 520.dp)
-                .fillMaxSize(),
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
@@ -188,6 +193,8 @@ fun AuthScreen(
                 )
             }
 
+            Spacer(Modifier.height(16.dp))
+
             Column(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxWidth()
@@ -209,6 +216,8 @@ fun AuthScreen(
                 )
             }
 
+            Spacer(Modifier.height(16.dp))
+
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
@@ -220,6 +229,7 @@ fun AuthScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(bottom = 12.dp)
+                            .testTag("auth_error_banner")
                     ) {
                         Text(
                             text = errorMessage ?: "",
@@ -233,6 +243,7 @@ fun AuthScreen(
 
                 Button(
                     onClick = {
+                        autoSignInJob?.cancel()
                         errorMessage = null
                         isLoading = true
                         GoogleAuthHelper.onGoogleSignInClicked(
@@ -247,8 +258,9 @@ fun AuthScreen(
                                 errorMessage = msg
                             },
                             scope = scope,
-                            onAuthCancelled = {
+                            onAuthCancelled = { msg ->
                                 isLoading = false
+                                errorMessage = msg
                             }
                         )
                     },
