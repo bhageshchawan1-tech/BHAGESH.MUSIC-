@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Bhagesh Music</string>
+    <string name="brand_display_name">BHAGESH MUSIC</string>
+    <string name="brand_tagline">Your Music. Your World. Your Vibe.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Discover</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_policy_body">Bhagesh Music collects only your Google account display name, email address, and profile photo for authentication, along with your synced playlists, liked songs, recent searches, and listening history stored in your private Cloud Firestore workspace. Local MP3 files imported or scanned from your device stay strictly on-device and are never uploaded to any server. Downloaded songs are cached privately inside your app storage for offline playback. You may sign out or clear local downloads at any time.</string>
+    <string name="terms_title">Terms &amp; Conditions</string>
+    <string name="terms_body">All built-in streaming tracks provided in Bhagesh Music are authorized open-license and royalty-free works. Administrators uploading custom tracks must hold full distribution rights for any audio or artwork submitted. Local audio playback uses files selected or owned by you on your device.</string>
+    <string name="about_body">BHAGESH MUSIC is a full-length online and offline music streaming platform built for seamless listening across Hindi, Kannada, English, Telugu, Tamil, and Punjabi catalogs with studio equalizer, lyrics, offline downloads, and cloud-synced libraries.</string>
+</resources>

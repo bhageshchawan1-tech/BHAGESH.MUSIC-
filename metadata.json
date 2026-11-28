@@ -1,0 +1,6 @@
+{
+  "name": "Bhagesh Music",
+  "description": "Your Music. Your World. Your Vibe. Full-length online and offline music streaming, playlists, equalizer, lyrics, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

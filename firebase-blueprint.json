@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Bhagesh Music user profile and membership metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "membershipTier": { "type": "string", "enum": ["free", "premium"] },
+        "preferredLanguage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "role", "membershipTier", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator access record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Authorized full-length streaming track",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "albumId": { "type": "string" },
+        "albumName": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "highQualityUrl": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "language": { "type": "string" },
+        "category": { "type": "string" },
+        "mood": { "type": "string" },
+        "lyrics": { "type": "string" },
+        "trending": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "newRelease": { "type": "boolean" },
+        "recommended": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "playCount": { "type": "integer" },
+        "uploaderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistId", "artistName", "albumId", "albumName", "audioUrl", "artworkKey", "durationMs", "language", "category", "mood", "lyrics", "trending", "popular", "newRelease", "recommended", "featured", "playCount", "uploaderId", "createdAt", "updatedAt"]
+    },
+    "Album": {
+      "title": "Album",
+      "description": "Music album metadata",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "artistId": { "type": "string" },
+        "artistName": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "releaseYear": { "type": "integer" },
+        "language": { "type": "string" },
+        "genre": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "artistId", "artistName", "artworkKey", "releaseYear", "language", "genre", "createdAt", "updatedAt"]
+    },
+    "Artist": {
+      "title": "Artist",
+      "description": "Music artist profile",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "genre": { "type": "string" },
+        "monthlyListeners": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "bio", "artworkKey", "genre", "monthlyListeners", "createdAt", "updatedAt"]
+    },
+    "FeaturedBanner": {
+      "title": "FeaturedBanner",
+      "description": "Home screen featured showcase banner",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badge": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "targetSongId": { "type": "string" },
+        "targetCategory": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "badge", "artworkKey", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "MusicCategory": {
+      "title": "MusicCategory",
+      "description": "Discovery category, language, mood, chart, or mix",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["language", "mood", "chart", "mix"] },
+        "accentHex": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "kind", "accentHex", "subtitle", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "CuratedPlaylist": {
+      "title": "CuratedPlaylist",
+      "description": "Admin-managed editorial playlist or daily mix",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "songIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "artworkKey", "category", "songIds", "createdAt", "updatedAt"]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "User-created synced playlist",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "songIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "artworkKey", "songIds", "createdAt", "updatedAt"]
+    },
+    "FavoriteSong": {
+      "title": "FavoriteSong",
+      "description": "User-liked song synced to cloud",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "songId": { "type": "string" },
+        "title": { "type": "string" },
+        "artistName": { "type": "string" },
+        "albumName": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "songId", "title", "artistName", "albumName", "artworkKey", "audioUrl", "durationMs", "createdAt"]
+    },
+    "PlayHistoryEntry": {
+      "title": "PlayHistoryEntry",
+      "description": "Recently played song entry for a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "songId": { "type": "string" },
+        "title": { "type": "string" },
+        "artistName": { "type": "string" },
+        "albumName": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "artworkUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "songId", "title", "artistName", "albumName", "artworkKey", "audioUrl", "durationMs", "playedAt"]
+    },
+    "RecentSearchEntry": {
+      "title": "RecentSearchEntry",
+      "description": "User recent search query",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "query": { "type": "string" },
+        "searchedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "query", "searchedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and settings"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin access registry"
+    },
+    "/songs/{songId}": {
+      "schema": { "$ref": "#/entities/Song" },
+      "description": "Authorized full-length streaming catalog"
+    },
+    "/albums/{albumId}": {
+      "schema": { "$ref": "#/entities/Album" },
+      "description": "Albums catalog"
+    },
+    "/artists/{artistId}": {
+      "schema": { "$ref": "#/entities/Artist" },
+      "description": "Artists catalog"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/FeaturedBanner" },
+      "description": "Featured home screen banners"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MusicCategory" },
+      "description": "Discovery categories, languages, moods, and charts"
+    },
+    "/curated_playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/CuratedPlaylist" },
+      "description": "Editorial curated playlists and daily mixes"
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "User-created playlists"
+    },
+    "/users/{userId}/favorites/{songId}": {
+      "schema": { "$ref": "#/entities/FavoriteSong" },
+      "description": "User favorite songs"
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/PlayHistoryEntry" },
+      "description": "User recently played history"
+    },
+    "/users/{userId}/searches/{searchId}": {
+      "schema": { "$ref": "#/entities/RecentSearchEntry" },
+      "description": "User recent search queries"
+    }
+  }
+}
