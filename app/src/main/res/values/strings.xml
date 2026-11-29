@@ -1,4 +1,5 @@
-<resources>
+ <resources>
+    <string name="default_web_client_id">YOUR_SERVER_CLIENT_ID</string>."164786797234-d0o7l28o5kcvspp15s99c8drv2ikf88o.apps.googleusercontent.com",
     <string name="app_name">Bhagesh Music</string>
     <string name="brand_display_name">BHAGESH MUSIC</string>
     <string name="brand_tagline">Your Music. Your World. Your Vibe.</string>
